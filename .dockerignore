@@ -1,0 +1,26 @@
+# Dependencies — Docker installs these fresh via npm ci
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Built frontend — Docker rebuilds this from source
+frontend/dist/
+
+# Secrets — passed as App Runner environment variables at runtime
+backend/.env
+
+# Logs and OS junk
+*.log
+.DS_Store
+
+# Dev tooling and IDE configs
+.claude/
+backend/.claude/
+docker-compose.yml
+
+# SQL setup scripts — not needed inside the container
+sql/
+
+# Git
+.git/
+.gitignore

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/bot/Downloads/backup/all_downlaod_files/files \\(1\\)/gcc_dashbaord/frontend/**)",
+      "Bash(rm -rf node_modules package-lock.json)",
+      "Bash(npm install *)"
+    ]
+  }
+}
