@@ -13,7 +13,13 @@ const app  = express();
 const PORT = process.env.PORT || 4000;
 
 /* -------- security headers -------- */
-app.use(helmet());
+
+const behindHttps = process.env.USE_HTTPS === 'true';
+app.use(helmet({
+  strictTransportSecurity: behindHttps,
+  crossOriginOpenerPolicy: behindHttps,
+  crossOriginResourcePolicy: behindHttps ? { policy: 'same-origin' } : false,
+}));
 
 /* -------- CORS -------- */
 const allowedOrigins = process.env.ALLOWED_ORIGINS
